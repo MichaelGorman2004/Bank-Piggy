@@ -1,7 +1,10 @@
-import { HOUSEHOLD_SCOPE, goalAmount } from '../features/plan/format.ts';
+import {
+  HOUSEHOLD_SCOPE,
+  MONTHS_PER_YEAR,
+  goalAmount,
+  monthlyBasePay,
+} from '../features/plan/format.ts';
 import type { MoneyFlowProps } from './moneyFlowOption.ts';
-
-const MONTHS = 12;
 
 /** Uses gross pay only when every included salary covers net pay and employee contributions.
  * @param props Selected plan, scope and forecast period.
@@ -13,13 +16,11 @@ export function flowPayroll(props: MoneyFlowProps) {
     .filter((member) => scope === HOUSEHOLD_SCOPE || member.id === scope)
     .map((member) => {
       const pay = data.payrollSummaries.find((item) => item.memberId === member.id);
-      const months = yearly ? MONTHS : 1;
+      const months = yearly ? MONTHS_PER_YEAR : 1;
       const traditional = (pay?.traditional401kMonthlyCents ?? 0) * months;
       const roth = (pay?.roth401kMonthlyCents ?? 0) * months;
       const net = data.summary.members[member.id].monthlyTakeHomeCents;
-      const gross = yearly
-        ? member.annualBaseSalaryCents
-        : Math.round(member.annualBaseSalaryCents / MONTHS);
+      const gross = yearly ? member.annualBaseSalaryCents : monthlyBasePay(member);
       return { member, net, gross, traditional, roth, other: gross - net - traditional - roth };
     });
   const gross = sources.reduce((sum, row) => sum + row.gross, 0);

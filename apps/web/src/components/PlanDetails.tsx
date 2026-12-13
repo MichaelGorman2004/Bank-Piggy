@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Household, Member, PayrollSummary } from '@bank-piggy/contracts';
 import { accountTotals } from '../features/accounts/accountTypes';
-import { money } from '../features/plan/format';
+import { MONTHS_PER_YEAR, money, monthlyBasePay } from '../features/plan/format';
 import { HouseholdDetails } from './HouseholdDetails';
 import { FinanceCard } from './FinanceCard';
 import styles from './PlanDetails.module.css';
@@ -24,8 +24,10 @@ const PAY_SCHEDULE: Record<Member['payFrequency'], string> = {
   irregular: 'Irregular',
 };
 const INCOME_FACTS: ReadonlyArray<PlanFact> = [
+  { label: 'Base pay / mo', read: monthlyBasePay },
   { label: 'Take-home / mo', read: (member) => member.monthlyTakeHomeCents },
-  { label: 'Base salary / yr', read: (member) => member.annualBaseSalaryCents },
+  { label: 'Base pay / yr', read: (member) => member.annualBaseSalaryCents },
+  { label: 'Take-home / yr', read: (member) => member.monthlyTakeHomeCents * MONTHS_PER_YEAR },
   { label: 'Pay schedule', read: (member) => PAY_SCHEDULE[member.payFrequency] },
 ];
 const BALANCE_FACTS: ReadonlyArray<PlanFact> = [
@@ -127,7 +129,7 @@ export function PlanDetails(props: PlanDetailsProps) {
   return (
     <FinanceCard
       title="Your household at a glance"
-      description="Recorded income and balances."
+      description="Base pay before taxes and take-home pay after deductions."
       actions={null}
       className={styles.card}
       scrollable={false}

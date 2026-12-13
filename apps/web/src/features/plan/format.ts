@@ -1,6 +1,16 @@
 import type { Goal, Expense, HouseholdResponse, Member } from '@bank-piggy/contracts';
 
 export type Period = 'monthly' | 'yearly' | 'paycheck';
+export const MONTHS_PER_YEAR = 12;
+
+/** Converts annual base pay to an average month, rounded to whole cents.
+ * @param member Saved income plan.
+ * @returns Monthly gross base pay in cents.
+ */
+export function monthlyBasePay(member: Member): number {
+  return Math.round(member.annualBaseSalaryCents / MONTHS_PER_YEAR);
+}
+
 export const HOUSEHOLD_SCOPE = 'household';
 export const PAY_FREQUENCIES: ReadonlyArray<{
   readonly value: Member['payFrequency'];
