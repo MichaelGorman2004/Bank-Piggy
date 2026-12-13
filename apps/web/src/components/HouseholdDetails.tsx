@@ -1,3 +1,4 @@
+import { useViewerFirst } from '../features/plan/viewerOrder';
 import { useState, type ReactNode } from 'react';
 import { Info, TriangleAlert, Users } from 'lucide-react';
 import type { Household, Member, PayrollSummary } from '@bank-piggy/contracts';
@@ -42,6 +43,7 @@ export function HouseholdDetails(props: HouseholdDetailsProps) {
       </button>
       {open && (
         <Modal
+          wide
           title="Household details"
           description="Payroll estimates, shared split, and balance notices."
           onClose={() => {
@@ -62,7 +64,7 @@ export function HouseholdDetails(props: HouseholdDetailsProps) {
  */
 function HouseholdDetailContent(props: HouseholdDetailsProps) {
   const { household, payrollSummaries } = props;
-  const tracked = payrollSummaries.filter((summary) =>
+  const tracked = useViewerFirst(payrollSummaries, (pay) => pay.memberId).filter((summary) =>
     household.members.some((member) => member.id === summary.memberId && member.payroll),
   );
   const split = { salary: 'Base salary', equal: 'Equal shares', custom: 'Custom percentage' };
@@ -76,9 +78,13 @@ function HouseholdDetailContent(props: HouseholdDetailsProps) {
         </p>
       )}
       {tracked.length > 0 && <h3>Payroll investments · monthly estimates</h3>}
-      {tracked.map((summary) => (
-        <PayrollFacts key={summary.memberId} members={household.members} summary={summary} />
-      ))}
+      {tracked.length > 0 && (
+        <div className={styles.payrollColumns}>
+          {tracked.map((summary) => (
+            <PayrollFacts key={summary.memberId} members={household.members} summary={summary} />
+          ))}
+        </div>
+      )}
       {tracked.length === 0 && <p>No payroll investments entered.</p>}
     </div>
   );

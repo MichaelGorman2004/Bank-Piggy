@@ -32,11 +32,17 @@
   font-size: 11px;
   align-self: center;
 }
-.group {
-  padding-top: 15px;
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 24px 32px;
+  margin-block: 16px;
+  overflow-wrap: anywhere;
 }
-.group + .group {
-  margin-top: 14px;
+.columns > .message {
+  padding: 0;
+}
+.task + .task {
   border-top: 1px solid var(--line);
 }
 .period {
@@ -56,7 +62,7 @@
   align-items: center;
   gap: 12px;
   padding: 13px 8px;
-  border-bottom: 1px solid var(--line);
+
   min-height: 55px;
   cursor: pointer;
 }

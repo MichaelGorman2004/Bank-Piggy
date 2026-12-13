@@ -163,7 +163,7 @@ These stories describe the implemented first version. Acceptance criteria state 
 **As a member, I want to record when subscriptions, bills, and loan payments start and end so future plan totals include the right costs.**
 
 - An expense can be a subscription, bill, or loan payment, with an optional provider.
-- The provider field searches 100 local catalog entries and displays local logos. A custom payment can use its own expense name and a generic icon.
+- The provider field searches 112 local catalog entries and displays local logos. A custom payment can use its own expense name and a generic icon.
 - An unmatched provider query must be corrected or cleared before submission. Other providers can be named in the expense name.
 - A payment can continue indefinitely, end after a selected month, or run for 1–1,200 monthly payments.
 - A finite term requires a first month. A 36-payment term starting November 2026 stores October 2029 as the inclusive final month.

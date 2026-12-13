@@ -2,17 +2,17 @@
 
 ## Payment provider logos
 
-The 100 service options use local SVG files in `apps/web/public/assets/providers`.
+The service options use local SVG files in `apps/web/public/assets/providers`.
 Generic bill, subscription, and car icons cover other payments.
 `scripts/generate-provider-icons.mjs` builds the selected marks from Simple Icons
-16.37.0 and four checked-in source files from its 11.15.0 release. Some service
+16.37.0 and fourteen checked-in source files from its 11.15.0 release. Some service
 options use their parent company's mark.
 
 The generator rejects active content and external references. Catalog lookup
 resolves each provider before the app builds its local image path. Run
 `npm run providers:generate` to rebuild the files or `npm run providers:check` to
 verify the committed output. The main package declares CC0-1.0. The archived
-sources are [Amazon](https://github.com/simple-icons/simple-icons/blob/11.15.0/icons/amazon.svg),
+sources come from [Simple Icons 11.15.0](https://github.com/simple-icons/simple-icons/tree/11.15.0/icons), including [Amazon](https://github.com/simple-icons/simple-icons/blob/11.15.0/icons/amazon.svg),
 [Microsoft](https://github.com/simple-icons/simple-icons/blob/11.15.0/icons/microsoft.svg),
 [Adobe](https://github.com/simple-icons/simple-icons/blob/11.15.0/icons/adobe.svg), and
 [Slack](https://github.com/simple-icons/simple-icons/blob/11.15.0/icons/slack.svg).

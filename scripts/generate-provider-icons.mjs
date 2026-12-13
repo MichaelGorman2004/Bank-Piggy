@@ -5,7 +5,22 @@ import * as icons from 'simple-icons';
 const require = createRequire(import.meta.url);
 const catalog = require('../apps/web/src/features/providers/catalog.json');
 const outputDirectory = 'apps/web/public/assets/providers';
-const archiveColors = { amazon: 'FF9900', microsoft: '5E5E5E', adobe: 'FF0000', slack: '4A154B' };
+const archiveColors = {
+  amazon: 'FF9900',
+  microsoft: '5E5E5E',
+  adobe: 'FF0000',
+  slack: '4A154B',
+  openai: '412991',
+  amazonaws: '232F3E',
+  walmart: '0071CE',
+  canva: '00C4CC',
+  nintendoswitch: 'E60012',
+  xbox: '107C10',
+  tmobile: 'E20074',
+  grubhub: 'F63440',
+  linkedin: '0A66C2',
+  amazonmusic: '46C3D0',
+};
 const checkOnly = process.argv.includes('--check');
 
 /** Builds an SVG from a pinned icon or a checked-in source asset. */

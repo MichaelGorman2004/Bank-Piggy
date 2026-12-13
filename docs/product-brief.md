@@ -91,7 +91,7 @@ Manage subscriptions, bills, and loan payments together in Expenses. Offer All t
 
 Support an optional first month, a final month, or a fixed number of monthly payments. An $800 payment for 36 months contributes to the first through the thirty-sixth month. The following month excludes it from projected costs. Retain the record for review and editing.
 
-Show recognizable service logos where available and category icons for other payments, including a car icon for a loan. The first catalog has 100 service options with local logo assets. Custom payments remain supported. Schedules affect the plan. Users manage the actual service or loan with its provider.
+Show recognizable service logos where available and category icons for other payments, including a car icon for a loan. The catalog has 112 alphabetical service options with local logo assets. Custom payments remain supported. Schedules affect the plan. Users manage the actual service or loan with its provider.
 
 ## Trip budgets and purchase targets
 

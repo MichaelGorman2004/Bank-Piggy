@@ -34,7 +34,7 @@ function dateLabel(date: string): string {
  */
 export function TodoGroup(props: TodoGroupProps) {
   return (
-    <section className={styles.group} aria-label={`${props.period.memberName}’s pay-period tasks`}>
+    <section aria-label={`${props.period.memberName}’s pay-period tasks`}>
       <div className={styles.period}>
         <h3>{props.period.memberName}</h3>
         <p>
