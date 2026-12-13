@@ -4,7 +4,7 @@ Run one Bank Piggy application service and one PostgreSQL service in the same Ra
 
 ## Build and runtime
 
-The root [Dockerfile](../../Dockerfile) uses official Node.js 24.22.2 and Go 1.27.4 build images, pinned to image-index digests verified from Docker Hub on 2026-11-11. The builder checks generated contracts and provider assets, then runs the root build script. Build tools and npm packages stay in the builder. The final image contains a static Go binary, browser files, and trusted TLS certificates for Google HTTPS requests. It runs as user and group `65532`.
+The root [Dockerfile](../../Dockerfile) uses official Node.js 24.22.2 and Go 1.27.5 build images, pinned to image-index digests from Docker Hub. The builder checks generated contracts and provider assets, then runs the root build script. Build tools and npm packages stay in the builder. The final image contains a static Go binary, browser files, and trusted TLS certificates for Google HTTPS requests. It runs as user and group `65532`.
 
 The image starts in private mode on `0.0.0.0:8080`. The built browser files are at `/app/web`. No `.env` file is loaded. Missing private configuration stops startup before the listener opens. Demo mode still requires a loopback listener and origin.
 

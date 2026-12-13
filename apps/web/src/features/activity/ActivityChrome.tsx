@@ -53,12 +53,16 @@ export function ActivityControls(props: {
 }
 
 /**
- * Retains loaded activity through failures and identifies incomplete and simulated coverage.
+ * Retains loaded activity through failures and identifies incomplete coverage.
  * @param props Current activity data and safe request feedback.
  * @param props.state Activity request state.
+ * @param props.section Active content section.
  * @returns Failure, loading, coverage, and mutation feedback.
  */
-export function ActivityFeedback(props: { readonly state: ActivityState }) {
+export function ActivityFeedback(props: {
+  readonly state: ActivityState;
+  readonly section: Section;
+}) {
   const { state } = props;
   return (
     <div className={styles.feedback}>
@@ -77,7 +81,7 @@ export function ActivityFeedback(props: { readonly state: ActivityState }) {
           {state.feedback}
         </p>
       )}
-      {state.data && <CoverageFeedback data={state.data} />}
+      {state.data && <CoverageFeedback data={state.data} section={props.section} />}
     </div>
   );
 }
@@ -96,26 +100,33 @@ export function ActivityFooter() {
   );
 }
 
-/** Shows available-history limits and simulated-source status.
- * @param props Monthly coverage facts.
- * @param props.data Current monthly response.
- * @returns Coverage and environment notices.
+/** Distinguishes simulated records from live data and flags partial totals.
+ * @param props Current monthly response and visible section.
+ * @param props.data Saved coverage for selected accounts.
+ * @param props.section Active Activity section.
+ * @returns Applicable coverage notices.
  */
-function CoverageFeedback({ data }: { readonly data: NonNullable<ActivityState['data']> }) {
-  const notice =
-    data.coverage === 'disabled' ? 'Open History settings to enable monthly totals.' : data.notice;
+function CoverageFeedback({
+  data,
+  section,
+}: {
+  readonly data: NonNullable<ActivityState['data']>;
+  readonly section: Section;
+}) {
+  const partial =
+    section === 'summary' &&
+    data.coverage === 'incomplete' &&
+    (data.comparison.bankAvailable || data.comparison.investmentAvailable);
   return (
     <>
-      {notice && <p className={styles.notice}>{notice}</p>}
-      {data.coverage === 'incomplete' && (
-        <p className={styles.notice}>
-          Recorded amounts cover selected accounts and available history only. Missing history is
-          not a confirmed zero.
-        </p>
-      )}
       {data.environment === 'sandbox' && (
         <p className={styles.notice}>
           Plaid Sandbox · Simulated activity. This is not live bank data.
+        </p>
+      )}
+      {partial && (
+        <p className={styles.notice}>
+          Partial history. Only available records from selected accounts are included.
         </p>
       )}
     </>

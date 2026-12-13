@@ -57,7 +57,7 @@ Take-home pay is entered after taxes and automatic payroll investments. Payroll 
 
 ## Run locally
 
-Use Node.js 24 or later, Go 1.26 or later, Python 3, and PostgreSQL. Release checks require a disposable PostgreSQL 18 database. The existing local Compose file uses PostgreSQL 17 and preserves its named volume. The quality workflow uses Go 1.27.4. Install `golangci-lint` 2.15.0 on your `PATH` to run the complete checks.
+Use Node.js 24 or later, Go 1.26 or later, Python 3, and PostgreSQL. Release checks require a disposable PostgreSQL 18 database. The existing local Compose file uses PostgreSQL 17 and preserves its named volume. The quality workflow uses Go 1.27.5. Install `golangci-lint` 2.15.0 on your `PATH` to run the complete checks.
 
 ```sh
 npm ci

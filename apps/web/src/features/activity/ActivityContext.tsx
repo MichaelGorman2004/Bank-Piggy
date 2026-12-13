@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, type ReactNode } from 'react';
 import { useConnectionData } from '../connections/ConnectionsContext';
+import { currentReport } from './reporting';
 import { useActivity } from './useActivity';
 
 type ActivityData = ReturnType<typeof useActivity>;
@@ -37,8 +38,9 @@ export function ActivityProvider(props: {
     onReloadPlan();
     return readActivity();
   }, [onReloadPlan, readActivity]);
-  const totalsStale =
-    state.totalsStale || Boolean(state.data && state.data.planRevision !== props.revision);
+  const totalsStale = state.data
+    ? !currentReport(state.data, props, state.totalsStale)
+    : state.totalsStale;
   return <Context value={{ ...state, reload, totalsStale }}>{props.children}</Context>;
 }
 

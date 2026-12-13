@@ -15,6 +15,7 @@ interface DashboardProps {
   readonly data: HouseholdResponse;
   readonly summary: Summary;
   readonly scope: string;
+  readonly yearly: boolean;
   readonly factor: number;
   readonly view: Exclude<View, 'accounts' | 'todos' | 'activity'>;
   readonly onExpense: (expense?: Expense, initialKind?: Expense['kind']) => void;
@@ -28,6 +29,7 @@ interface DashboardProps {
  * @param root0.data Validated household response.
  * @param root0.summary Server-calculated totals.
  * @param root0.scope Selected household or member identifier.
+ * @param root0.yearly Whether payroll covers twelve months.
  * @param root0.factor Scale for the selected estimated period.
  * @returns Rendered interface.
  */
@@ -35,6 +37,7 @@ function FlowPanel({
   data,
   summary,
   scope,
+  yearly,
   factor,
 }: Omit<DashboardProps, 'view' | 'onExpense' | 'onGoal' | 'onPlan'>) {
   return (
@@ -42,7 +45,13 @@ function FlowPanel({
       <div className={styles.flowBody} role="region" aria-label="Money flow diagram" tabIndex={0}>
         <ChartBoundary>
           <Suspense fallback={<p role="status">Loading money flow…</p>}>
-            <MoneyFlow data={data} summary={summary} scope={scope} factor={factor} />
+            <MoneyFlow
+              yearly={yearly}
+              data={data}
+              summary={summary}
+              scope={scope}
+              factor={factor}
+            />
           </Suspense>
         </ChartBoundary>
       </div>
@@ -90,7 +99,7 @@ export function Dashboard(props: DashboardProps) {
   if (view === 'flow')
     return (
       <div className={styles.home}>
-        <FlowPanel data={data} summary={summary} scope={scope} factor={factor} />
+        <FlowPanel {...props} />
       </div>
     );
   return (

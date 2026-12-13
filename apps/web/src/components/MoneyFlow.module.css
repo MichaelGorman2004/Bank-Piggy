@@ -12,7 +12,8 @@
   min-height: 220px;
   -webkit-tap-highlight-color: var(--clear);
 }
-.accessible {
+.accessible,
+.breakdown {
   position: absolute;
   height: 1px;
   width: 1px;
@@ -35,4 +36,45 @@
   text-align: center;
   max-width: 40ch;
   margin: auto;
+}
+.diagram {
+  order: -1;
+  flex: 1;
+  min-height: 400px;
+  min-width: 0;
+}
+@media (max-width: 960px) {
+  .breakdown {
+    flex-shrink: 0;
+    position: static;
+    clip-path: none;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    white-space: normal;
+    margin: 0 0 12px;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+  .breakdown div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding-block: 9px;
+    border-bottom: 1px solid var(--line);
+  }
+  .breakdown div:first-child {
+    font-weight: 600;
+  }
+  .breakdown dd {
+    margin: 0;
+    font-weight: 600;
+  }
+  .diagram {
+    order: 1;
+    overflow: auto;
+  }
+  .diagram .chart {
+    min-width: 650px;
+  }
 }
