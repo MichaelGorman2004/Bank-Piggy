@@ -1,7 +1,7 @@
 import { ArrowUpRight, Check, Plus, Sprout, TriangleAlert } from 'lucide-react';
 import type { Goal, HouseholdResponse, Summary } from '@bank-piggy/contracts';
 import type { CSSProperties } from 'react';
-import { HOUSEHOLD_SCOPE, money } from '../features/plan/format';
+import { goalAmount, money } from '../features/plan/format';
 import { goalsForView } from '../features/plan/viewRecords';
 import type { GoalView } from '../features/plan/views';
 import styles from './Dashboard.module.css';
@@ -42,20 +42,6 @@ function EmptyGoals(props: Pick<GoalPanelProps, 'view' | 'onAdd'>) {
       </button>
     </div>
   );
-}
-
-/**
- * Builds the goal amount view.
- * @param goal Canonical goal record.
- * @param data Validated household response.
- * @param scope Selected household or member identifier.
- * @returns The computed result.
- */
-function goalAmount(goal: Goal, data: HouseholdResponse, scope: string): number {
-  const share = data.summary.goalShares.find((item) => item.goalId === goal.id);
-  if (!share) return 0;
-  if (scope === HOUSEHOLD_SCOPE) return share.firstMemberCents + share.secondMemberCents;
-  return scope === data.household.members[0]?.id ? share.firstMemberCents : share.secondMemberCents;
 }
 
 /**

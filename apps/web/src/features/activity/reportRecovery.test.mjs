@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { mutateActivity, readActivity } from '../activity/activityRequests.ts';
-import { activityOwner, activityResponse } from '../activity/activityTestHelpers.mjs';
+import { mutateActivity, readActivity } from './activityRequests.ts';
+import { activityOwner, activityResponse } from './activityTestHelpers.mjs';
 import { currentReport } from './reporting.ts';
 
 test('an accepted pay update with failed reconciliation cannot expose old comparisons', async () => {
