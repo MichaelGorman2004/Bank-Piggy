@@ -32,11 +32,12 @@ function FlowDescription(props: MoneyFlowProps) {
             </div>
           ))}
       </dl>
-      <p className={styles.flowNote}>
-        {payroll.gross > 0
-          ? 'Taxes and other deductions are estimated from base salary, employee 401(k) contributions and take-home pay.'
-          : 'Showing take-home pay. Check each salary, take-home amount and 401(k) contribution to see gross pay.'}
-      </p>
+      {payroll.gross === 0 && (
+        <p className={styles.flowNote}>
+          Showing take-home pay. Check each salary, take-home amount and 401(k) contribution to see
+          gross pay.
+        </p>
+      )}
     </>
   );
 }
