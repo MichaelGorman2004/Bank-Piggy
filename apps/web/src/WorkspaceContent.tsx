@@ -14,9 +14,6 @@ import { VIEW_DETAILS, type View } from './features/plan/views';
 import styles from './Workspace.module.css';
 import { AccountsDashboard } from './features/connections/AccountsDashboard';
 import { ActivityDashboard } from './features/activity/ActivityDashboard';
-import { ActualReports } from './features/reports/ActualReports';
-import { ReportModeControl } from './features/reports/ReportMode';
-import { reportingPeriod, supportsActuals } from './features/reports/reporting';
 
 interface WorkspaceContentProps {
   readonly app: WorkspaceProps;
@@ -43,7 +40,7 @@ function displayPeriod(requested: Period, member: Member | undefined): Period {
  */
 export function WorkspaceContent({ app, ui }: WorkspaceContentProps) {
   const member = app.data.household.members.find((item) => item.id === ui.scope);
-  const period = reportingPeriod(ui.view, ui.reportMode, displayPeriod(ui.period, member));
+  const period = displayPeriod(ui.period, member);
   const yearlyData = useMemo(() => ({ ...app.data, summary: app.data.yearlySummary }), [app.data]);
   const data = period === 'yearly' ? yearlyData : app.data;
   const summary =
@@ -53,16 +50,15 @@ export function WorkspaceContent({ app, ui }: WorkspaceContentProps) {
     <main id="main" className={styles.main} tabIndex={-1}>
       <WorkspaceFilters app={app} ui={ui} period={period} />
       <ReloadNotice conflict={app.conflict} error={app.error} onReload={app.onReload} />
-      {!['todos', 'accounts', 'activity', 'overview'].includes(ui.view) &&
-        !(ui.reportMode === 'actual' && supportsActuals(ui.view)) && (
-          <PlanCompleteness
-            incomeCents={app.data.summary.household.monthlyTakeHomeCents}
-            expenseCount={app.data.household.expenses.length}
-            onEdit={() => {
-              ui.open({ type: 'plan' });
-            }}
-          />
-        )}
+      {!['todos', 'accounts', 'activity', 'overview'].includes(ui.view) && (
+        <PlanCompleteness
+          incomeCents={app.data.summary.household.monthlyTakeHomeCents}
+          expenseCount={app.data.household.expenses.length}
+          onEdit={() => {
+            ui.open({ type: 'plan' });
+          }}
+        />
+      )}
       <WorkspaceView app={app} ui={ui} data={data} summary={summary} factor={factor} />
     </main>
   );
@@ -106,18 +102,6 @@ function WorkspaceTask(
   const { ui, data } = props;
   if (ui.view === 'accounts') return <AccountsDashboard household={data.household} />;
   if (ui.view === 'activity') return <WorkspaceActivity app={props.app} ui={ui} />;
-  if (ui.reportMode === 'actual' && supportsActuals(ui.view))
-    return (
-      <ActualReports
-        view={ui.view}
-        plan={props.app.data}
-        scope={ui.scope}
-        onActivity={() => {
-          ui.setActivitySection('summary');
-          ui.setView('activity');
-        }}
-      />
-    );
   return ui.view === 'todos' ? (
     <TodoPanel
       household={data.household}
@@ -153,6 +137,7 @@ function WorkspacePlannedDashboard(
       data={props.data}
       summary={props.summary}
       scope={ui.scope}
+      yearly={ui.period === 'yearly'}
       factor={props.factor}
       view={props.view}
       onPlan={() => {
@@ -189,7 +174,6 @@ function WorkspaceFilters(props: WorkspaceContentProps & { readonly period: Peri
           members={app.data.household.members}
           scope={ui.scope}
           period={period}
-          actual={ui.reportMode === 'actual' && supportsActuals(view)}
           view={view}
           onScope={ui.changeScope}
           onPeriod={ui.setPeriod}
@@ -209,9 +193,6 @@ function WorkspaceFilters(props: WorkspaceContentProps & { readonly period: Peri
             loading={app.loading}
             onMonth={app.onMonth}
           />
-        )}
-        {supportsActuals(view) && (
-          <ReportModeControl mode={ui.reportMode} onChange={ui.setReportMode} />
         )}
       </div>
     </div>

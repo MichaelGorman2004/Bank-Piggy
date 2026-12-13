@@ -1,17 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { activityResponse } from '../activity/activityTestHelpers.mjs';
-import { currentReport, reportingPeriod } from './reporting.ts';
-
-test('recorded reports use calendar months while preserving the selected forecast period', () => {
-  const forecast = 'yearly';
-  for (const view of ['flow', 'expenses', 'goals']) {
-    assert.equal(reportingPeriod(view, 'actual', forecast), 'monthly');
-    assert.equal(reportingPeriod(view, 'planned', forecast), forecast);
-  }
-  assert.equal(reportingPeriod('overview', 'actual', forecast), forecast);
-  assert.equal(reportingPeriod('targets', 'actual', forecast), forecast);
-});
+import { activityResponse } from './activityTestHelpers.mjs';
+import { abovePace, currentReport } from './reporting.ts';
 
 test('a changed month, share, plan, or accepted mutation withholds old comparisons', () => {
   const data = activityResponse({ month: '2026-11', scope: 'member-1', planRevision: 7 });
@@ -36,4 +26,21 @@ test('coherent incomplete history retains its server availability and recorded v
   assert.equal(current, data);
   assert.equal(current.comparison.bankAvailable, false);
   assert.equal(current.coverage, 'incomplete');
+});
+
+test('even pace uses calendar days and never projects incomplete or past activity', () => {
+  const data = activityResponse({ month: '2028-02', coverage: 'ready' });
+  Object.assign(data.comparison, {
+    bankAvailable: true,
+    expenseBudgetCents: 290000,
+    expenseRemainingCents: 169999,
+  });
+  data.totals.spendingCents = 120001;
+  const today = new Date(2028, 1, 12);
+  assert.equal(abovePace(data, today), 1);
+  assert.equal(abovePace(data, new Date(2028, 1, 29)), 0);
+  assert.equal(abovePace(data, new Date(2028, 2, 1)), 0);
+  assert.equal(abovePace({ ...data, coverage: 'incomplete' }, today), 0);
+  data.comparison.expenseRemainingCents = -1;
+  assert.equal(abovePace(data, today), 0);
 });

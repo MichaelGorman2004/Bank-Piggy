@@ -1,4 +1,4 @@
-import type { Expense, HouseholdResponse, Member } from '@bank-piggy/contracts';
+import type { Goal, Expense, HouseholdResponse, Member } from '@bank-piggy/contracts';
 
 export type Period = 'monthly' | 'yearly' | 'paycheck';
 export const HOUSEHOLD_SCOPE = 'household';
@@ -73,6 +73,20 @@ export function periodFactor(period: Period, member: Member | undefined): number
   if (period !== 'paycheck' || !member) return 1;
   const frequency = PAY_FREQUENCIES.find((item) => item.value === member.payFrequency);
   return 12 / (frequency?.perYear ?? 12);
+}
+
+/**
+ * Reads the selected goal allocation from the server calculation.
+ * @param goal Canonical goal record.
+ * @param data Validated household response.
+ * @param scope Selected household or member identifier.
+ * @returns The selected share in cents, or zero for an inactive goal.
+ */
+export function goalAmount(goal: Goal, data: HouseholdResponse, scope: string): number {
+  const share = data.summary.goalShares.find((item) => item.goalId === goal.id);
+  if (!share) return 0;
+  if (scope === HOUSEHOLD_SCOPE) return share.firstMemberCents + share.secondMemberCents;
+  return scope === data.household.members[0]?.id ? share.firstMemberCents : share.secondMemberCents;
 }
 
 /**

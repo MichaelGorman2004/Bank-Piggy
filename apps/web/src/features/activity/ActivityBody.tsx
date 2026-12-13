@@ -43,17 +43,18 @@ export function ActivityBody(props: BodyProps) {
 function SummarySection(props: BodyProps) {
   return (
     <>
-      <ActivityTotals data={props.data} unavailable={props.totalsStale} />
-      {props.totalsStale && (
+      {props.totalsStale ? (
         <p className={styles.notice}>
-          Retry activity to show current totals and pay suggestions. Your draft choices are kept.
+          Retry activity to update totals. Your draft settings are kept.
         </p>
+      ) : (
+        <ActivityTotals data={props.data} dashboard={props.dashboard} />
       )}
-      <section className={styles.section}>
-        <h3>Pay suggestions</h3>
-        <p className={styles.note}>Review pay estimates before changing your saved pay plan.</p>
-        {props.data.suggestions.length ? (
-          props.data.suggestions.map((suggestion) => (
+      {props.data.suggestions.length > 0 && (
+        <section className={styles.section}>
+          <h3>Pay suggestions</h3>
+          <p className={styles.note}>Review pay estimates before changing your saved pay plan.</p>
+          {props.data.suggestions.map((suggestion) => (
             <PaycheckSuggestionPanel
               key={suggestion.id}
               suggestion={suggestion}
@@ -61,13 +62,9 @@ function SummarySection(props: BodyProps) {
               busy={props.blocked || props.totalsStale}
               onApply={props.commands.apply}
             />
-          ))
-        ) : (
-          <p className={styles.note}>
-            No pay suggestions are available from the recorded deposits.
-          </p>
-        )}
-      </section>
+          ))}
+        </section>
+      )}
     </>
   );
 }

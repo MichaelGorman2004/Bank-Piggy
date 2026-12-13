@@ -20,8 +20,12 @@ export function ActivityDashboard(props: ActivityDashboardProps) {
     <div className={styles.page}>
       <ActivityHeader {...props} members={props.household.members} />
       <FinanceCard
-        title="Monthly actuals"
-        description={`${monthLabel(props.month)} · Recorded activity stays separate from your plan`}
+        title={section === 'sources' ? 'Institution history' : 'Monthly spending'}
+        description={
+          section === 'sources'
+            ? 'Choose which accounts count in Activity.'
+            : `${monthLabel(props.month)} · Selected accounts`
+        }
         actions={null}
         controls={
           <ActivityControls
@@ -33,7 +37,7 @@ export function ActivityDashboard(props: ActivityDashboardProps) {
         }
         footer={<ActivityFooter />}
       >
-        <ActivityFeedback state={state} />
+        <ActivityFeedback state={state} section={section} />
         {state.snapshot && (
           <div hidden={!state.data}>
             <ActivityBody

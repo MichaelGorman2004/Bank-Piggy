@@ -10,7 +10,6 @@ interface DashboardHeaderProps {
   readonly members: ReadonlyArray<Member>;
   readonly scope: string;
   readonly period: Period;
-  readonly actual: boolean;
   readonly view: Exclude<View, 'accounts' | 'activity'>;
   readonly onScope: (scope: string) => void;
   readonly onPeriod: (period: Period) => void;
@@ -78,7 +77,7 @@ function HeaderFilters(props: DashboardHeaderProps) {
         </select>
         <ChevronDown className={ownStyles.selectChevron} size={14} aria-hidden="true" />
       </span>
-      {props.view !== 'todos' && !props.actual && <PeriodFilter {...props} />}
+      {props.view !== 'todos' && <PeriodFilter {...props} />}
     </div>
   );
 }
@@ -137,13 +136,10 @@ export function DashboardHeader(props: DashboardHeaderProps) {
  * @returns The task heading and short source description.
  */
 function headerCopy(props: DashboardHeaderProps) {
-  const title =
-    props.actual && props.view === 'goals'
-      ? 'Investment contributions'
-      : VIEW_DETAILS[props.view].title;
+  const title = VIEW_DETAILS[props.view].title;
   if (props.view === 'todos')
     return { title, description: 'Manual payments and goal contributions for each pay period.' };
-  if (props.actual) return { title, description: 'Recorded monthly activity and your saved plan.' };
+
   if (props.view === 'flow') return { title, description: 'Income and planned allocations.' };
   const selected = props.members.find((item) => item.id === props.scope);
   return {

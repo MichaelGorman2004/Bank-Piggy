@@ -24,7 +24,7 @@ export function ActivityHeader(props: ActivityHeaderProps) {
     <header className={styles.header}>
       <div>
         <h1>Activity</h1>
-        <p>Recorded monthly income, spending, and investment contributions.</p>
+        <p>Track spending from connected accounts against your monthly plan.</p>
       </div>
       <div className={styles.filters}>
         <label className={styles.scope}>

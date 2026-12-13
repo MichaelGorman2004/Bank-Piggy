@@ -1,26 +1,46 @@
-.totals {
+.spending {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-  margin: 0 0 22px;
-}
-.totals > div {
-  min-width: 0;
+  gap: 12px;
+  justify-items: start;
+  padding: 18px 0 24px;
+  margin-bottom: 18px;
   border-bottom: 1px solid var(--line);
-  padding-bottom: 14px;
-}
-.totals dt {
-  color: var(--walnut-soft);
-  font-size: 12px;
-  text-transform: capitalize;
-}
-.totals dd {
-  margin: 6px 0 0;
-  font-family: var(--font-display);
-  font-size: clamp(18px, 2.5vw, 30px);
-  font-weight: 600;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
+}
+.heading {
+  display: flex;
+  width: 100%;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.spending strong {
+  font: 600 clamp(22px, 3vw, 34px) var(--font-display);
+}
+.spending progress {
+  width: 100%;
+  height: 12px;
+  accent-color: var(--sage);
+}
+.over {
+  color: var(--danger);
+  font-weight: 600;
+}
+.note {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--walnut-soft);
+}
+.detail {
+  margin: 18px 0;
+}
+.detail summary {
+  cursor: pointer;
+  font-size: 13px;
+  padding-block: 12px;
 }
 .amounts {
   display: grid;
@@ -45,14 +65,6 @@
   font-variant-numeric: tabular-nums;
   overflow-wrap: anywhere;
 }
-@media (max-width: 700px) {
-  .totals {
-    gap: 10px;
-  }
-  .totals dt {
-    font-size: 11px;
-  }
-  .totals dd {
-    font-size: 18px;
-  }
+.spending[data-over='true'] progress {
+  accent-color: var(--danger);
 }
