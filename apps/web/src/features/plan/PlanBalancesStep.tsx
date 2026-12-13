@@ -1,3 +1,4 @@
+import { useViewerFirst } from './viewerOrder';
 import type { Dispatch } from 'react';
 import { Plus } from 'lucide-react';
 import { MAX_ACCOUNTS } from '../accounts/accountTypes';
@@ -96,6 +97,7 @@ export function PlanBalances(props: {
   readonly dispatch: Dispatch<PlanAction>;
 }) {
   const { members, dispatch } = props;
+  const ordered = useViewerFirst(members, (draft) => draft.member.id);
   return (
     <details>
       <summary>Current balances (optional)</summary>
@@ -103,9 +105,16 @@ export function PlanBalances(props: {
         Manage linked balances in Accounts. Add manual balances for accounts you have not linked.
         These balances do not change monthly contributions or goal progress.
       </p>
-      {members.map((draft, index) => (
-        <MemberBalances key={draft.member.id} draft={draft} index={index} dispatch={dispatch} />
-      ))}
+      <div className={styles.columns}>
+        {ordered.map((draft) => (
+          <MemberBalances
+            key={draft.member.id}
+            draft={draft}
+            index={members.indexOf(draft)}
+            dispatch={dispatch}
+          />
+        ))}
+      </div>
     </details>
   );
 }

@@ -1,3 +1,4 @@
+import { useViewerFirst } from '../features/plan/viewerOrder';
 import { useState } from 'react';
 import type { Household, Member, PayrollSummary } from '@bank-piggy/contracts';
 import { accountTotals } from '../features/accounts/accountTypes';
@@ -89,12 +90,13 @@ function FactTable(props: {
   readonly label: string;
   readonly precise?: boolean;
 }) {
+  const members = useViewerFirst(props.members, (member) => member.id);
   return (
     <table className={styles.table} aria-label={props.label}>
       <thead>
         <tr>
           <th scope="col">{props.label}</th>
-          {props.members.map((member) => (
+          {members.map((member) => (
             <th key={member.id} scope="col" title={member.name}>
               {member.name}
             </th>
@@ -105,7 +107,7 @@ function FactTable(props: {
         {props.facts.map((fact) => (
           <tr key={fact.label}>
             <th scope="row">{fact.label}</th>
-            {props.members.map((member) => (
+            {members.map((member) => (
               <td key={member.id}>
                 <FactValue fact={fact} member={member} precise={props.precise} />
               </td>

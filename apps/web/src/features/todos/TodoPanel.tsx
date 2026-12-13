@@ -1,3 +1,4 @@
+import { useViewerFirst } from '../plan/viewerOrder';
 import type { Household } from '@bank-piggy/contracts';
 import { FinanceCard } from '../../components/FinanceCard';
 import { HOUSEHOLD_SCOPE } from '../plan/format';
@@ -91,15 +92,10 @@ function TodoFeedback(props: TodoStateProps) {
  */
 function TodoLoaded(props: TodoLoadedProps) {
   const data = props.state.data;
+  const ordered = useViewerFirst(props.household.members, (member) => member.id);
   if (!data) return null;
-  const members = props.household.members.filter(
+  const members = ordered.filter(
     (member) => props.scope === HOUSEHOLD_SCOPE || member.id === props.scope,
-  );
-  const periods = data.periods.filter((period) =>
-    members.some((member) => member.id === period.memberId),
-  );
-  const missing = members.filter(
-    (member) => !periods.some((period) => period.memberId === member.id),
   );
   const unscheduled = unscheduledExpensesForScope(
     props.household.expenses,
@@ -108,28 +104,32 @@ function TodoLoaded(props: TodoLoadedProps) {
   );
   return (
     <>
-      {missing.map((member) => (
-        <div key={member.id} className={styles.message}>
-          <p>
-            {member.paySchedule
-              ? `No pay period is available for ${member.name} on this date. Check the As-of date or recorded schedule.`
-              : `Add a regular pay frequency and pay date for ${member.name} to start a pay-period list.`}
-          </p>
-          <button className={dashboardStyles.textButton} onClick={props.onPlan}>
-            Edit pay plan
-          </button>
-        </div>
-      ))}
       <UnscheduledPayments count={unscheduled.length} onExpenses={props.onExpenses} />
-      {periods.map((period) => (
-        <TodoGroup
-          key={period.memberId}
-          period={period}
-          tasks={data.tasks.filter((task) => task.memberId === period.memberId)}
-          busy={props.state.saving}
-          onComplete={props.state.complete}
-        />
-      ))}
+      <div className={styles.columns}>
+        {members.map((member) => {
+          const period = data.periods.find((item) => item.memberId === member.id);
+          return period ? (
+            <TodoGroup
+              key={period.memberId}
+              period={period}
+              tasks={data.tasks.filter((task) => task.memberId === period.memberId)}
+              busy={props.state.saving}
+              onComplete={props.state.complete}
+            />
+          ) : (
+            <div key={member.id} className={styles.message}>
+              <p>
+                {member.paySchedule
+                  ? `No pay period is available for ${member.name} on this date. Check the As-of date or recorded schedule.`
+                  : `Add a regular pay frequency and pay date for ${member.name} to start a pay-period list.`}
+              </p>
+              <button className={dashboardStyles.textButton} onClick={props.onPlan}>
+                Edit pay plan
+              </button>
+            </div>
+          );
+        })}
+      </div>
       <p className={styles.note}>
         Monthly goal contributions are divided across pay dates in that calendar month.
       </p>

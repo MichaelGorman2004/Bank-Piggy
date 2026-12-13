@@ -74,7 +74,7 @@ The first version optimizes for a correct, reviewable plan for one person or a c
 
 ## 9. Serve provider logos as local assets
 
-**Decision.** Keep 100 providers in a frontend catalog. Generate their SVG files from Simple Icons and checked-in archival assets. Offer a native searchable input and resolve IDs through the catalog before building an image path.
+**Decision.** Keep alphabetized providers in a frontend catalog. Generate their SVG files from Simple Icons and checked-in archival assets. Offer a native searchable input and resolve IDs through the catalog before building an image path.
 
 **Reason.** A familiar logo helps identify a recurring service. Local images keep payment names out of third-party image requests and make the display independent of a remote logo service.
 

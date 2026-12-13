@@ -1,3 +1,4 @@
+import { useViewerFirst } from './viewerOrder';
 import { useState, type Dispatch } from 'react';
 import { Plus } from 'lucide-react';
 import { PAY_FREQUENCIES } from './format';
@@ -70,17 +71,18 @@ function MemberIncome(props: MemberIncomeProps) {
  */
 export function PlanIncomeStep(props: MemberStepProps) {
   const { members, dispatch } = props;
+  const ordered = useViewerFirst(members, (draft) => draft.member.id);
   const [focusNewMember, setFocusNewMember] = useState(false);
   return (
     <div className={styles.section}>
-      <div>
-        {members.map((draft, index) => (
+      <div className={styles.columns}>
+        {ordered.map((draft, position) => (
           <MemberIncome
             key={draft.member.id}
             draft={draft}
-            index={index}
+            index={members.indexOf(draft)}
             dispatch={dispatch}
-            autoFocus={index === 0 || focusNewMember}
+            autoFocus={focusNewMember ? position === 1 : position === 0}
           />
         ))}
       </div>

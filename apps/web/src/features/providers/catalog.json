@@ -1,28 +1,13 @@
 [
-  {
-    "id": "amazon-prime",
-    "name": "Amazon Prime",
-    "category": "Shopping",
-    "icon": "amazon"
-  },
-  {
-    "id": "netflix",
-    "name": "Netflix",
-    "category": "Entertainment",
-    "icon": "siNetflix"
-  },
+  { "id": "amazon-prime", "name": "Amazon Prime", "category": "Shopping", "icon": "amazon" },
+  { "id": "netflix", "name": "Netflix", "category": "Entertainment", "icon": "siNetflix" },
   {
     "id": "amazon-prime-video",
     "name": "Amazon Prime Video",
     "category": "Entertainment",
     "icon": "amazon"
   },
-  {
-    "id": "spotify",
-    "name": "Spotify",
-    "category": "Entertainment",
-    "icon": "siSpotify"
-  },
+  { "id": "spotify", "name": "Spotify", "category": "Entertainment", "icon": "siSpotify" },
   {
     "id": "youtube-premium",
     "name": "YouTube Premium",
@@ -35,30 +20,15 @@
     "category": "Entertainment",
     "icon": "siYoutubemusic"
   },
-  {
-    "id": "youtube-tv",
-    "name": "YouTube TV",
-    "category": "Entertainment",
-    "icon": "siYoutubetv"
-  },
+  { "id": "youtube-tv", "name": "YouTube TV", "category": "Entertainment", "icon": "siYoutubetv" },
   {
     "id": "apple-music",
     "name": "Apple Music",
     "category": "Entertainment",
     "icon": "siApplemusic"
   },
-  {
-    "id": "apple-tv",
-    "name": "Apple TV+",
-    "category": "Entertainment",
-    "icon": "siAppletv"
-  },
-  {
-    "id": "hbo-max",
-    "name": "HBO Max",
-    "category": "Entertainment",
-    "icon": "siHbomax"
-  },
+  { "id": "apple-tv", "name": "Apple TV+", "category": "Entertainment", "icon": "siAppletv" },
+  { "id": "hbo-max", "name": "HBO Max", "category": "Entertainment", "icon": "siHbomax" },
   {
     "id": "paramount",
     "name": "Paramount+",
@@ -71,222 +41,67 @@
     "category": "Entertainment",
     "icon": "siCrunchyroll"
   },
-  {
-    "id": "twitch-turbo",
-    "name": "Twitch Turbo",
-    "category": "Entertainment",
-    "icon": "siTwitch"
-  },
-  {
-    "id": "audible",
-    "name": "Audible",
-    "category": "Entertainment",
-    "icon": "siAudible"
-  },
+  { "id": "twitch-turbo", "name": "Twitch Turbo", "category": "Entertainment", "icon": "siTwitch" },
+  { "id": "audible", "name": "Audible", "category": "Entertainment", "icon": "siAudible" },
   {
     "id": "kindle-unlimited",
     "name": "Kindle Unlimited",
     "category": "Entertainment",
     "icon": "amazon"
   },
-  {
-    "id": "tidal",
-    "name": "Tidal",
-    "category": "Entertainment",
-    "icon": "siTidal"
-  },
+  { "id": "tidal", "name": "Tidal", "category": "Entertainment", "icon": "siTidal" },
   {
     "id": "pandora-plus",
     "name": "Pandora Plus",
     "category": "Entertainment",
     "icon": "siPandora"
   },
-  {
-    "id": "deezer",
-    "name": "Deezer",
-    "category": "Entertainment",
-    "icon": "siDeezer"
-  },
+  { "id": "deezer", "name": "Deezer", "category": "Entertainment", "icon": "siDeezer" },
   {
     "id": "soundcloud-go",
     "name": "SoundCloud Go+",
     "category": "Entertainment",
     "icon": "siSoundcloud"
   },
-  {
-    "id": "plex-pass",
-    "name": "Plex Pass",
-    "category": "Entertainment",
-    "icon": "siPlex"
-  },
-  {
-    "id": "mubi",
-    "name": "MUBI",
-    "category": "Entertainment",
-    "icon": "siMubi"
-  },
-  {
-    "id": "nebula",
-    "name": "Nebula",
-    "category": "Entertainment",
-    "icon": "siNebula"
-  },
-  {
-    "id": "apple-icloud",
-    "name": "Apple iCloud+",
-    "category": "Software",
-    "icon": "siIcloud"
-  },
-  {
-    "id": "google-one",
-    "name": "Google One",
-    "category": "Software",
-    "icon": "siGoogle"
-  },
+  { "id": "plex-pass", "name": "Plex Pass", "category": "Entertainment", "icon": "siPlex" },
+  { "id": "mubi", "name": "MUBI", "category": "Entertainment", "icon": "siMubi" },
+  { "id": "nebula", "name": "Nebula", "category": "Entertainment", "icon": "siNebula" },
+  { "id": "apple-icloud", "name": "Apple iCloud+", "category": "Software", "icon": "siIcloud" },
+  { "id": "google-one", "name": "Google One", "category": "Software", "icon": "siGoogle" },
   {
     "id": "google-workspace",
     "name": "Google Workspace",
     "category": "Software",
     "icon": "siGoogle"
   },
-  {
-    "id": "dropbox",
-    "name": "Dropbox",
-    "category": "Software",
-    "icon": "siDropbox"
-  },
-  {
-    "id": "microsoft-365",
-    "name": "Microsoft 365",
-    "category": "Software",
-    "icon": "microsoft"
-  },
+  { "id": "dropbox", "name": "Dropbox", "category": "Software", "icon": "siDropbox" },
+  { "id": "microsoft-365", "name": "Microsoft 365", "category": "Software", "icon": "microsoft" },
   {
     "id": "adobe-creative-cloud",
     "name": "Adobe Creative Cloud",
     "category": "Software",
     "icon": "adobe"
   },
-  {
-    "id": "notion",
-    "name": "Notion",
-    "category": "Software",
-    "icon": "siNotion"
-  },
-  {
-    "id": "evernote",
-    "name": "Evernote",
-    "category": "Software",
-    "icon": "siEvernote"
-  },
-  {
-    "id": "todoist",
-    "name": "Todoist",
-    "category": "Software",
-    "icon": "siTodoist"
-  },
-  {
-    "id": "trello",
-    "name": "Trello",
-    "category": "Software",
-    "icon": "siTrello"
-  },
-  {
-    "id": "asana",
-    "name": "Asana",
-    "category": "Software",
-    "icon": "siAsana"
-  },
-  {
-    "id": "slack",
-    "name": "Slack",
-    "category": "Software",
-    "icon": "slack"
-  },
-  {
-    "id": "zoom",
-    "name": "Zoom",
-    "category": "Software",
-    "icon": "siZoom"
-  },
-  {
-    "id": "figma",
-    "name": "Figma",
-    "category": "Software",
-    "icon": "siFigma"
-  },
-  {
-    "id": "miro",
-    "name": "Miro",
-    "category": "Software",
-    "icon": "siMiro"
-  },
-  {
-    "id": "grammarly",
-    "name": "Grammarly",
-    "category": "Software",
-    "icon": "siGrammarly"
-  },
-  {
-    "id": "1password",
-    "name": "1Password",
-    "category": "Software",
-    "icon": "si1password"
-  },
-  {
-    "id": "bitwarden",
-    "name": "Bitwarden",
-    "category": "Software",
-    "icon": "siBitwarden"
-  },
-  {
-    "id": "dashlane",
-    "name": "Dashlane",
-    "category": "Software",
-    "icon": "siDashlane"
-  },
-  {
-    "id": "lastpass",
-    "name": "LastPass",
-    "category": "Software",
-    "icon": "siLastpass"
-  },
-  {
-    "id": "nordvpn",
-    "name": "NordVPN",
-    "category": "Software",
-    "icon": "siNordvpn"
-  },
-  {
-    "id": "proton-mail",
-    "name": "Proton Mail",
-    "category": "Software",
-    "icon": "siProton"
-  },
-  {
-    "id": "proton-vpn",
-    "name": "Proton VPN",
-    "category": "Software",
-    "icon": "siProton"
-  },
-  {
-    "id": "expressvpn",
-    "name": "ExpressVPN",
-    "category": "Software",
-    "icon": "siExpressvpn"
-  },
-  {
-    "id": "surfshark",
-    "name": "Surfshark",
-    "category": "Software",
-    "icon": "siSurfshark"
-  },
-  {
-    "id": "mullvad",
-    "name": "Mullvad",
-    "category": "Software",
-    "icon": "siMullvad"
-  },
+  { "id": "notion", "name": "Notion", "category": "Software", "icon": "siNotion" },
+  { "id": "evernote", "name": "Evernote", "category": "Software", "icon": "siEvernote" },
+  { "id": "todoist", "name": "Todoist", "category": "Software", "icon": "siTodoist" },
+  { "id": "trello", "name": "Trello", "category": "Software", "icon": "siTrello" },
+  { "id": "asana", "name": "Asana", "category": "Software", "icon": "siAsana" },
+  { "id": "slack", "name": "Slack", "category": "Software", "icon": "slack" },
+  { "id": "zoom", "name": "Zoom", "category": "Software", "icon": "siZoom" },
+  { "id": "figma", "name": "Figma", "category": "Software", "icon": "siFigma" },
+  { "id": "miro", "name": "Miro", "category": "Software", "icon": "siMiro" },
+  { "id": "grammarly", "name": "Grammarly", "category": "Software", "icon": "siGrammarly" },
+  { "id": "1password", "name": "1Password", "category": "Software", "icon": "si1password" },
+  { "id": "bitwarden", "name": "Bitwarden", "category": "Software", "icon": "siBitwarden" },
+  { "id": "dashlane", "name": "Dashlane", "category": "Software", "icon": "siDashlane" },
+  { "id": "lastpass", "name": "LastPass", "category": "Software", "icon": "siLastpass" },
+  { "id": "nordvpn", "name": "NordVPN", "category": "Software", "icon": "siNordvpn" },
+  { "id": "proton-mail", "name": "Proton Mail", "category": "Software", "icon": "siProton" },
+  { "id": "proton-vpn", "name": "Proton VPN", "category": "Software", "icon": "siProton" },
+  { "id": "expressvpn", "name": "ExpressVPN", "category": "Software", "icon": "siExpressvpn" },
+  { "id": "surfshark", "name": "Surfshark", "category": "Software", "icon": "siSurfshark" },
+  { "id": "mullvad", "name": "Mullvad", "category": "Software", "icon": "siMullvad" },
   {
     "id": "private-internet-access",
     "name": "Private Internet Access",
@@ -299,156 +114,64 @@
     "category": "Learning",
     "icon": "siDuolingo"
   },
-  {
-    "id": "coursera-plus",
-    "name": "Coursera Plus",
-    "category": "Learning",
-    "icon": "siCoursera"
-  },
-  {
-    "id": "skillshare",
-    "name": "Skillshare",
-    "category": "Learning",
-    "icon": "siSkillshare"
-  },
-  {
-    "id": "udemy",
-    "name": "Udemy",
-    "category": "Learning",
-    "icon": "siUdemy"
-  },
+  { "id": "coursera-plus", "name": "Coursera Plus", "category": "Learning", "icon": "siCoursera" },
+  { "id": "skillshare", "name": "Skillshare", "category": "Learning", "icon": "siSkillshare" },
+  { "id": "udemy", "name": "Udemy", "category": "Learning", "icon": "siUdemy" },
   {
     "id": "codecademy-pro",
     "name": "Codecademy Pro",
     "category": "Learning",
-    "icon": "siCodecademy"
+    "icon": "siCodecademy",
+    "hidden": true
   },
   {
     "id": "datacamp",
     "name": "DataCamp",
     "category": "Learning",
-    "icon": "siDatacamp"
+    "icon": "siDatacamp",
+    "hidden": true
   },
   {
     "id": "leetcode-premium",
     "name": "LeetCode Premium",
     "category": "Learning",
-    "icon": "siLeetcode"
+    "icon": "siLeetcode",
+    "hidden": true
   },
-  {
-    "id": "chess-com",
-    "name": "Chess.com",
-    "category": "Learning",
-    "icon": "siChessdotcom"
-  },
-  {
-    "id": "strava",
-    "name": "Strava",
-    "category": "Fitness",
-    "icon": "siStrava"
-  },
-  {
-    "id": "fitbit-premium",
-    "name": "Fitbit Premium",
-    "category": "Fitness",
-    "icon": "siFitbit"
-  },
-  {
-    "id": "garmin-connect",
-    "name": "Garmin Connect+",
-    "category": "Fitness",
-    "icon": "siGarmin"
-  },
-  {
-    "id": "peloton",
-    "name": "Peloton",
-    "category": "Fitness",
-    "icon": "siPeloton"
-  },
-  {
-    "id": "headspace",
-    "name": "Headspace",
-    "category": "Fitness",
-    "icon": "siHeadspace"
-  },
-  {
-    "id": "alltrails",
-    "name": "AllTrails+",
-    "category": "Fitness",
-    "icon": "siAlltrails"
-  },
-  {
-    "id": "instacart",
-    "name": "Instacart+",
-    "category": "Shopping",
-    "icon": "siInstacart"
-  },
+  { "id": "chess-com", "name": "Chess.com", "category": "Learning", "icon": "siChessdotcom" },
+  { "id": "strava", "name": "Strava", "category": "Fitness", "icon": "siStrava" },
+  { "id": "fitbit-premium", "name": "Fitbit Premium", "category": "Fitness", "icon": "siFitbit" },
+  { "id": "garmin-connect", "name": "Garmin Connect+", "category": "Fitness", "icon": "siGarmin" },
+  { "id": "peloton", "name": "Peloton", "category": "Fitness", "icon": "siPeloton" },
+  { "id": "headspace", "name": "Headspace", "category": "Fitness", "icon": "siHeadspace" },
+  { "id": "alltrails", "name": "AllTrails+", "category": "Fitness", "icon": "siAlltrails" },
+  { "id": "instacart", "name": "Instacart+", "category": "Shopping", "icon": "siInstacart" },
   {
     "id": "doordash-dashpass",
     "name": "DoorDash DashPass",
     "category": "Shopping",
     "icon": "siDoordash"
   },
-  {
-    "id": "uber-one",
-    "name": "Uber One",
-    "category": "Shopping",
-    "icon": "siUber"
-  },
-  {
-    "id": "lyft-pink",
-    "name": "Lyft Pink",
-    "category": "Shopping",
-    "icon": "siLyft"
-  },
-  {
-    "id": "hellofresh",
-    "name": "HelloFresh",
-    "category": "Shopping",
-    "icon": "siHellofresh"
-  },
+  { "id": "uber-one", "name": "Uber One", "category": "Shopping", "icon": "siUber" },
+  { "id": "lyft-pink", "name": "Lyft Pink", "category": "Shopping", "icon": "siLyft" },
+  { "id": "hellofresh", "name": "HelloFresh", "category": "Shopping", "icon": "siHellofresh" },
   {
     "id": "target-circle-360",
     "name": "Target Circle 360",
     "category": "Shopping",
     "icon": "siTarget"
   },
-  {
-    "id": "sam-s-club",
-    "name": "Sam’s Club",
-    "category": "Shopping",
-    "icon": "siSamsclub"
-  },
-  {
-    "id": "patreon",
-    "name": "Patreon",
-    "category": "News",
-    "icon": "siPatreon"
-  },
-  {
-    "id": "substack",
-    "name": "Substack",
-    "category": "News",
-    "icon": "siSubstack"
-  },
-  {
-    "id": "medium",
-    "name": "Medium",
-    "category": "News",
-    "icon": "siMedium"
-  },
+  { "id": "sam-s-club", "name": "Sam’s Club", "category": "Shopping", "icon": "siSamsclub" },
+  { "id": "patreon", "name": "Patreon", "category": "News", "icon": "siPatreon" },
+  { "id": "substack", "name": "Substack", "category": "News", "icon": "siSubstack" },
+  { "id": "medium", "name": "Medium", "category": "News", "icon": "siMedium" },
   {
     "id": "new-york-times",
     "name": "New York Times",
     "category": "News",
     "icon": "siNewyorktimes"
   },
-  {
-    "id": "the-guardian",
-    "name": "The Guardian",
-    "category": "News",
-    "icon": "siTheguardian"
-  },
+  { "id": "the-guardian", "name": "The Guardian", "category": "News", "icon": "siTheguardian" },
   {
     "id": "the-washington-post",
     "name": "The Washington Post",
@@ -461,142 +184,159 @@
     "category": "Gaming",
     "icon": "siPlaystation"
   },
-  {
-    "id": "ea-play",
-    "name": "EA Play",
-    "category": "Gaming",
-    "icon": "siEa"
-  },
-  {
-    "id": "ubisoft",
-    "name": "Ubisoft+",
-    "category": "Gaming",
-    "icon": "siUbisoft"
-  },
-  {
-    "id": "roblox-premium",
-    "name": "Roblox Premium",
-    "category": "Gaming",
-    "icon": "siRoblox"
-  },
-  {
-    "id": "fortnite-crew",
-    "name": "Fortnite Crew",
-    "category": "Gaming",
-    "icon": "siFortnite"
-  },
+  { "id": "ea-play", "name": "EA Play", "category": "Gaming", "icon": "siEa" },
+  { "id": "ubisoft", "name": "Ubisoft+", "category": "Gaming", "icon": "siUbisoft" },
+  { "id": "roblox-premium", "name": "Roblox Premium", "category": "Gaming", "icon": "siRoblox" },
+  { "id": "fortnite-crew", "name": "Fortnite Crew", "category": "Gaming", "icon": "siFortnite" },
   {
     "id": "github-copilot",
     "name": "GitHub Copilot",
     "category": "Software",
-    "icon": "siGithub"
+    "icon": "siGithub",
+    "hidden": true
   },
-  {
-    "id": "gitlab",
-    "name": "GitLab",
-    "category": "Software",
-    "icon": "siGitlab"
-  },
+  { "id": "gitlab", "name": "GitLab", "category": "Software", "icon": "siGitlab", "hidden": true },
   {
     "id": "cloudflare",
     "name": "Cloudflare",
     "category": "Software",
-    "icon": "siCloudflare"
+    "icon": "siCloudflare",
+    "hidden": true
   },
-  {
-    "id": "vercel",
-    "name": "Vercel",
-    "category": "Software",
-    "icon": "siVercel"
-  },
+  { "id": "vercel", "name": "Vercel", "category": "Software", "icon": "siVercel", "hidden": true },
   {
     "id": "netlify",
     "name": "Netlify",
     "category": "Software",
-    "icon": "siNetlify"
+    "icon": "siNetlify",
+    "hidden": true
   },
   {
     "id": "digitalocean",
     "name": "DigitalOcean",
     "category": "Software",
-    "icon": "siDigitalocean"
+    "icon": "siDigitalocean",
+    "hidden": true
   },
   {
     "id": "railway",
     "name": "Railway",
     "category": "Software",
-    "icon": "siRailway"
+    "icon": "siRailway",
+    "hidden": true
   },
-  {
-    "id": "replit",
-    "name": "Replit",
-    "category": "Software",
-    "icon": "siReplit"
-  },
-  {
-    "id": "linear",
-    "name": "Linear",
-    "category": "Software",
-    "icon": "siLinear"
-  },
+  { "id": "replit", "name": "Replit", "category": "Software", "icon": "siReplit", "hidden": true },
+  { "id": "linear", "name": "Linear", "category": "Software", "icon": "siLinear", "hidden": true },
   {
     "id": "obsidian-sync",
     "name": "Obsidian Sync",
     "category": "Software",
-    "icon": "siObsidian"
+    "icon": "siObsidian",
+    "hidden": true
   },
-  {
-    "id": "feedly",
-    "name": "Feedly",
-    "category": "News",
-    "icon": "siFeedly"
-  },
-  {
-    "id": "kagi",
-    "name": "Kagi",
-    "category": "Software",
-    "icon": "siKagi"
-  },
+  { "id": "feedly", "name": "Feedly", "category": "News", "icon": "siFeedly", "hidden": true },
+  { "id": "kagi", "name": "Kagi", "category": "Software", "icon": "siKagi", "hidden": true },
   {
     "id": "perplexity-pro",
     "name": "Perplexity Pro",
     "category": "Software",
     "icon": "siPerplexity"
   },
-  {
-    "id": "claude-pro",
-    "name": "Claude Pro",
-    "category": "Software",
-    "icon": "siClaude"
-  },
+  { "id": "claude-pro", "name": "Claude Pro", "category": "Software", "icon": "siClaude" },
   {
     "id": "jetbrains",
     "name": "JetBrains",
     "category": "Software",
-    "icon": "siJetbrains"
+    "icon": "siJetbrains",
+    "hidden": true
   },
-  {
-    "id": "sentry",
-    "name": "Sentry",
-    "category": "Software",
-    "icon": "siSentry"
-  },
+  { "id": "sentry", "name": "Sentry", "category": "Software", "icon": "siSentry", "hidden": true },
   {
     "id": "docker-pro",
     "name": "Docker Pro",
     "category": "Software",
-    "icon": "siDocker"
+    "icon": "siDocker",
+    "hidden": true
   },
   {
     "id": "postman",
     "name": "Postman",
     "category": "Software",
-    "icon": "siPostman"
+    "icon": "siPostman",
+    "hidden": true
   },
   {
     "id": "airtable",
     "name": "Airtable",
     "category": "Software",
-    "icon": "siAirtable"
-  }
+    "icon": "siAirtable",
+    "hidden": true
+  },
+  { "id": "chatgpt", "name": "ChatGPT", "category": "Software", "icon": "openai" },
+  { "id": "aws", "name": "AWS", "category": "Software", "icon": "amazonaws" },
+  { "id": "canva", "name": "Canva", "category": "Software", "icon": "canva" },
+  {
+    "id": "google-gemini",
+    "name": "Google Gemini",
+    "category": "Software",
+    "icon": "siGooglegemini"
+  },
+  {
+    "id": "linkedin-premium",
+    "name": "LinkedIn Premium",
+    "category": "Software",
+    "icon": "linkedin"
+  },
+  { "id": "ring", "name": "Ring", "category": "Software", "icon": "siRing" },
+  { "id": "discord-nitro", "name": "Discord Nitro", "category": "Software", "icon": "siDiscord" },
+  { "id": "reddit-premium", "name": "Reddit Premium", "category": "Software", "icon": "siReddit" },
+  { "id": "snapchat-plus", "name": "Snapchat+", "category": "Software", "icon": "siSnapchat" },
+  { "id": "tinder", "name": "Tinder", "category": "Software", "icon": "siTinder" },
+  { "id": "walmart-plus", "name": "Walmart+", "category": "Shopping", "icon": "walmart" },
+  { "id": "grubhub-plus", "name": "Grubhub+", "category": "Shopping", "icon": "grubhub" },
+  { "id": "ebay", "name": "eBay", "category": "Shopping", "icon": "siEbay" },
+  { "id": "etsy", "name": "Etsy", "category": "Shopping", "icon": "siEtsy" },
+  { "id": "starbucks", "name": "Starbucks", "category": "Shopping", "icon": "siStarbucks" },
+  { "id": "xbox-game-pass", "name": "Xbox Game Pass", "category": "Gaming", "icon": "xbox" },
+  {
+    "id": "nintendo-switch-online",
+    "name": "Nintendo Switch Online",
+    "category": "Gaming",
+    "icon": "nintendoswitch"
+  },
+  { "id": "steam", "name": "Steam", "category": "Gaming", "icon": "siSteam" },
+  { "id": "apple-arcade", "name": "Apple Arcade", "category": "Gaming", "icon": "siApplearcade" },
+  { "id": "apple-news-plus", "name": "Apple News+", "category": "News", "icon": "siApplenews" },
+  {
+    "id": "amazon-music-unlimited",
+    "name": "Amazon Music Unlimited",
+    "category": "Entertainment",
+    "icon": "amazonmusic"
+  },
+  { "id": "fubo", "name": "Fubo", "category": "Entertainment", "icon": "siFubo" },
+  { "id": "mlb-tv", "name": "MLB.TV", "category": "Entertainment", "icon": "siMlb" },
+  {
+    "id": "nba-league-pass",
+    "name": "NBA League Pass",
+    "category": "Entertainment",
+    "icon": "siNba"
+  },
+  {
+    "id": "ufc-fight-pass",
+    "name": "UFC Fight Pass",
+    "category": "Entertainment",
+    "icon": "siUfc"
+  },
+  { "id": "roku", "name": "Roku", "category": "Entertainment", "icon": "siRoku" },
+  {
+    "id": "google-play-pass",
+    "name": "Google Play Pass",
+    "category": "Entertainment",
+    "icon": "siGoogleplay"
+  },
+  { "id": "apple-one", "name": "Apple One", "category": "Entertainment", "icon": "siApple" },
+  { "id": "verizon", "name": "Verizon", "category": "Utilities", "icon": "siVerizon" },
+  { "id": "t-mobile", "name": "T-Mobile", "category": "Utilities", "icon": "tmobile" },
+  { "id": "spectrum", "name": "Spectrum", "category": "Utilities", "icon": "siSpectrum" },
+  { "id": "tesla", "name": "Tesla", "category": "Utilities", "icon": "siTesla" }
 ]

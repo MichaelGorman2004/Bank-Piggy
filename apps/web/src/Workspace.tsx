@@ -1,3 +1,4 @@
+import { ViewerId } from './features/plan/viewerOrder';
 import type { Household, HouseholdResponse, Session } from '@bank-piggy/contracts';
 import { SharingDialog } from './features/sharing/SharingDialog';
 import { useWorkspaceSharing } from './useWorkspaceSharing';
@@ -49,7 +50,9 @@ export function Workspace(props: WorkspaceProps) {
         revision={props.data.household.revision}
         onReloadPlan={props.onReload}
       >
-        <WorkspaceLayout app={props} ui={ui} sharing={sharing} />
+        <ViewerId.Provider value={props.session.viewer?.id}>
+          <WorkspaceLayout app={props} ui={ui} sharing={sharing} />
+        </ViewerId.Provider>
       </ActivityProvider>
     </ConnectionsProvider>
   );

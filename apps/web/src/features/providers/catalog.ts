@@ -1,7 +1,9 @@
-import catalog from './catalog.json';
+import catalog from './catalog.json' with { type: 'json' };
 
 export type Provider = (typeof catalog)[number];
-export const PROVIDERS: ReadonlyArray<Provider> = catalog;
+export const PROVIDERS: ReadonlyArray<Provider> = catalog
+  .filter((item) => !item.hidden)
+  .sort((a, b) => a.name.localeCompare(b.name, 'en-US'));
 
 /**
  * Resolves a catalog entry before an identifier can become an image path.
@@ -9,7 +11,7 @@ export const PROVIDERS: ReadonlyArray<Provider> = catalog;
  * @returns The known provider, or undefined for custom payments.
  */
 export function getProvider(id: string | undefined): Provider | undefined {
-  return PROVIDERS.find((provider) => provider.id === id);
+  return catalog.find((provider) => provider.id === id);
 }
 
 /**

@@ -88,8 +88,20 @@
   margin-bottom: 15px;
   overflow-wrap: anywhere;
 }
-.member + .member {
-  margin-top: 16px;
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.columns .member {
+  min-width: 0;
+  container-type: inline-size;
+}
+@container (max-width: 410px) {
+  .member .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .row {
   display: grid;

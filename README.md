@@ -20,7 +20,7 @@ The first version is a working Go and TypeScript application with PostgreSQL per
 - Divide shared expenses evenly, by custom percentage, or by annual base salary. Record the payer separately.
 - Add, edit, and remove expenses and goals. Keep several goals active in the same budget.
 - Schedule subscriptions, bills, and loan payments with a start month and an inclusive final month or finite term.
-- Choose from 100 service names and local logos, or keep a custom expense name.
+- Choose from 112 service names and local logos, or keep a custom expense name.
 - Build trip budgets from six cost categories or enter a purchase target. Record the amount already saved and calculate a monthly saving suggestion.
 - Optionally record saved progress toward an ordinary goal. Goals without a target show their planned contribution.
 - Create a personal Roth IRA goal with an entered annual target, contribution year, and progress.
